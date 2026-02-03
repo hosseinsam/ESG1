@@ -1,0 +1,129 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * ESGPorts Theme - Trusted Eco-Futurism
+   * Color Variables in HSL format for Tailwind compatibility
+   */
+  :root {
+    /* Primary Colors */
+    --primary: 162 75% 15%; /* Deep Green (#0F3D2E) */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    /* Secondary/Accent Colors */
+    --secondary: 162 70% 40%; /* Teal/Emerald (#1FAF8E) */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 213 68% 53%; /* Soft Blue (#3A7BD5) */
+    --accent-foreground: 0 0% 100%;
+
+    /* Backgrounds */
+    --background: 0 0% 100%; /* Clean White */
+    --foreground: 240 10% 15%; /* Dark Charcoal */
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 15%;
+
+    /* Neutral & Muted */
+    --muted: 240 5% 90%; /* Light Gray */
+    --muted-foreground: 240 5% 45%; /* Medium Gray */
+
+    /* Borders & Inputs */
+    --border: 240 5% 88%;
+    --input: 240 5% 95%;
+    --ring: 162 75% 15%;
+
+    /* Sidebar (for future use) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 10% 15%;
+    --sidebar-primary: 162 75% 15%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 162 70% 40%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 5% 88%;
+    --sidebar-ring: 162 75% 15%;
+
+    /* Utilities */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 10% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 10% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 162 70% 45%;
+    --primary-foreground: 240 10% 8%;
+
+    --secondary: 162 70% 50%;
+    --secondary-foreground: 240 10% 8%;
+
+    --muted: 240 5% 25%;
+    --muted-foreground: 240 5% 70%;
+
+    --accent: 213 68% 60%;
+    --accent-foreground: 240 10% 8%;
+
+    --border: 240 5% 20%;
+    --input: 240 5% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    @apply backdrop-blur-lg bg-white/80 border border-white/20;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-lg bg-slate-900/40 border border-white/10;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    @apply bg-gradient-to-br from-primary to-secondary;
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-300 ease-out;
+  }
+}
